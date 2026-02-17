@@ -1,0 +1,12 @@
+@EndUserText.label: 'OUTWARD SCREEN SERVICE'
+define service ZC_HEADER_TAB {
+  expose ZC_HEADER_TAB                as OutwardGatehdr;
+  expose ZC_ITEM_TAB                  as OutwardGateitm;
+  expose ZSD_JSN_SCREEN               as JSNSCREEN;
+  expose ZSD_JSTO_SCREEN              as JSTOSCREEN;
+  expose ZSD_F2_SCREEN                as F2SCREEN;
+  expose I_Plant                      as plantF4Help;
+  expose zI_BillingDocumentBasicStdVH as billingdocumentf4;
+  expose I_MaterialDocumentHeader_2   as materialDocument;
+  expose I_MaterialDocumentItem_2     as materialDocumentItem;
+}

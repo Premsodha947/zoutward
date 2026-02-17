@@ -1,0 +1,55 @@
+managed implementation in class zbp_i_header_tab unique;
+strict ( 2 );
+
+define behavior for ZI_HEADER_TAB alias gateheader
+late numbering
+persistent table zsd_header_tab
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create  ( authorization : global );
+  update;
+  delete;
+  field ( readonly ) GateEntryNo;
+  validation validate_invoice on save { field InvoiceNo; }
+  association _Item { create; }
+  field ( mandatory ) InvoiceNo, Plant, VehicleNo, VehicleType, VehicleCapacity, TransporterCode;
+  determination CalculateNonKeyFields on modify { field gateentryno; }
+  mapping for zsd_header_tab {
+
+
+  GateEntryNo = gate_entry_no;
+  PLant = plant;
+  TransporterCode = transporter_code;
+  VehicleNo = vehicle_no;
+  vehicleType = vehicle_type;
+  vehicleCapacity = vehicle_capacity;
+  invoiceNo = invoice_no;
+//  Gateout = gateout;
+
+  }
+}
+
+define behavior for ZI_ITEM_TAB alias gateitem
+late numbering
+persistent table zsd_item_tab
+lock dependent by _Header
+authorization dependent by _Header
+//etag master
+{
+  update;
+  delete;
+  field ( readonly ) GateEntryNo;
+  association _Header ;
+  mapping for zsd_item_tab {
+    GateEntryNo = gate_entry_no;
+    ItemNo = item_no;
+    Zchalan = zchalan;
+    Material = material;
+    UoM = uom;
+    Quantity = quantity;
+
+
+  }
+}
